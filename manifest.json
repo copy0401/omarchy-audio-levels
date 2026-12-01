@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "copy0401.audio-levels",
+  "name": "Audio Levels",
+  "version": "1.0.0",
+  "author": "copy0401",
+  "description": "Real-time mic input level (left, dB color zones + latchable peak hold) and system output (right) level bar; click to mute, wheel for volume.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "AudioVolumeBars.qml"
+  },
+  "barWidget": {
+    "displayName": "Audio Levels",
+    "description": "Real-time mic input (left) and system output (right) level bars.",
+    "category": "Audio",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
