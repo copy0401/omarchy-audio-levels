@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Single horizontal level bar split into two halves:
 //   left fill  grows from the center toward the left  (microphone input)
@@ -20,8 +21,8 @@ Item {
   property bool rightMuted: false
 
   // Two distinct Omarchy theme colors, one per half.
-  property color leftFillColor: Color.accent
-  property color rightFillColor: Color.foreground
+  property color leftFillColor: Commons.Color.accent
+  property color rightFillColor: Commons.Color.foreground
 
   // Input zones (linear peak thresholds derived from dB).
   readonly property real warnThreshold: 0.251  // -12 dB
@@ -97,7 +98,7 @@ Item {
     id: track
     anchors.fill: parent
     radius: height / 2
-    color: Util.alpha(Color.foreground, 0.18)
+    color: Util.alpha(Commons.Color.foreground, 0.18)
 
     // Left half: microphone input, grows from the center to the left.
     Rectangle {
@@ -110,7 +111,7 @@ Item {
       bottomLeftRadius: 0
       topRightRadius: 0
       bottomRightRadius: 0
-      color: root.leftMuted ? Util.alpha(Color.muted, 0.9) : root.inputColor(root.leftLevel)
+      color: root.leftMuted ? Util.alpha(Commons.Color.muted, 0.9) : root.inputColor(root.leftLevel)
       visible: root.leftLevel > 0
       Behavior on width {
         NumberAnimation { duration: Style.duration(60); easing.type: Easing.OutCubic }
@@ -149,7 +150,7 @@ Item {
       topRightRadius: 0
       bottomRightRadius: 0
       color: root.rightMuted
-        ? Util.alpha(Color.muted, 0.9)
+        ? Util.alpha(Commons.Color.muted, 0.9)
         : (root.rightClip ? root.clipColor : root.rightFillColor)
       visible: root.rightLevel > 0
       Behavior on width {
@@ -170,7 +171,7 @@ Item {
       text: root.leftShowPercent
         ? (I18n.formatNumber(root.leftPercent, 0) + "%")
         : (root.leftMuted ? "󰍭" : "󰍬")
-      color: root.leftMuted ? Color.muted : Color.foreground
+      color: root.leftMuted ? Commons.Color.muted : Commons.Color.foreground
       font.family: root.fontFamily
       font.pixelSize: root.leftShowPercent ? Style.font.caption : root.iconSize
     }
@@ -183,7 +184,7 @@ Item {
       anchors.verticalCenter: parent.verticalCenter
       textFormat: Text.PlainText
       text: root.rightShowPercent ? (I18n.formatNumber(root.rightPercent, 0) + "%") : "󰕾"
-      color: root.rightMuted ? Color.muted : Color.foreground
+      color: root.rightMuted ? Commons.Color.muted : Commons.Color.foreground
       font.family: root.fontFamily
       font.pixelSize: root.rightShowPercent ? Style.font.caption : root.iconSize
     }

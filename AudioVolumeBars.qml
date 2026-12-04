@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell.Services.Pipewire
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Compact transparent bar widget with two live audio level halves:
 //   left  = microphone input  (green, peak-hold marker)
@@ -111,7 +112,7 @@ BarWidget {
         rightMuted: root.outMuted || !root.outAvailable
         // Distinct colors: mic = green, system output = Omarchy theme accent (blue).
         leftFillColor: "#4fb05a"
-        rightFillColor: Color.accent
+        rightFillColor: Commons.Color.accent
         fontFamily: root.fontFamily
         iconSize: root.iconSize
       }

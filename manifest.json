@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "copy0401.audio-levels",
   "name": "Audio Levels",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "copy0401",
   "description": "Real-time mic input level (left, dB color zones + latchable peak hold) and system output (right) level bar; click to mute, wheel for volume.",
   "kinds": [
